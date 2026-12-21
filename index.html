@@ -1,31 +1,190 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeonVids Studio</title>
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}h1{line-height:1.2}hr{margin:3em 0}nav a{margin-right:1em}</style>
-</head>
-<body>
-<nav><a href="./">NeonVids Studio</a><a href="termos.html">Termos de Uso</a><a href="privacidade.html">Privacidade</a></nav>
-
-<h1>NeonVids Studio</h1>
-<p>O NeonVids Studio é um aplicativo de desktop para criar, animar e renderizar vídeos curtos em português. O criador conecta sua conta pelo Login Kit do TikTok e escolhe como enviar o vídeo pela Content Posting API.</p>
-<p>Envie um rascunho para finalizar no TikTok ou publique pelo Studio. Na publicação direta, confira a conta e a prévia, edite a legenda, escolha o público e confirme em Publicar.</p>
-<ul>
-<li><a href="termos.html">Termos de Uso</a></li>
-<li><a href="privacidade.html">Política de Privacidade</a></li>
-</ul>
-
-<hr>
-
-<div lang="en">
-<p>NeonVids Studio is a desktop app for creating, animating and rendering short videos in Portuguese. Creators connect their account through TikTok Login Kit and choose how to share videos through the Content Posting API.</p>
-<p>Send a draft to finish in TikTok or publish from Studio. For direct posting, check the account and preview, edit the caption, select an audience and confirm by clicking Publish.</p>
-<ul>
-<li><a href="termos.html">Terms of Service</a></li>
-<li><a href="privacidade.html">Privacy Policy</a></li>
-</ul>
-</div>
-</body>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeonVids Studio | Editor de vídeos verticais</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121b;color:#f2f4ff;font:16px/1.55 system-ui}main{max-width:940px;margin:auto;padding:22px}nav,footer{display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav strong{margin-right:auto}a{color:#9edfff}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin-bottom:10px}p,summary{color:#c8cde2}section{display:grid;grid-template-columns:1fr minmax(220px,32%);gap:32px;padding:24px;background:#1b1f2f;border:1px solid #34394c;border-radius:20px;margin:24px 0}canvas{width:100%;max-width:290px;border-radius:13px;align-self:center;justify-self:center}label{display:block;margin-bottom:14px}input,select,button,.save{width:100%;font:inherit;padding:10px;background:#111521;color:white;border:1px solid #515975;border-radius:9px;margin-top:5px}button,.save{background:#90e7ff;color:#10121b;font-weight:700;cursor:pointer;text-align:center}button:disabled{opacity:.55}fieldset{border:0;padding:0;margin:0;min-width:0}fieldset div{display:flex;gap:12px}div label{flex:1;min-width:0}.save:not([hidden]){display:block;background:#a5f6c4}footer{margin:30px 0}summary{cursor:pointer}@media(max-width:650px){section{grid-template-columns:100%;padding:16px;gap:12px}canvas{max-width:200px}nav strong{width:100%}}
+</style>
+<main>
+<nav><strong>▶ NeonVids Studio</strong><a href="termos.html">Termos de Uso</a><a href="privacidade.html">Política de Privacidade</a><a href="#english" lang="en">English</a></nav>
+<h1>Crie um vídeo vertical</h1>
+<p>Editor gratuito para criadores e empresas. Use uma foto, um vídeo ou só texto. Seus arquivos ficam neste dispositivo. Sem cadastro.</p>
+<section>
+<form id="editor">
+<fieldset id="controls">
+<label>Foto ou vídeo opcional<input id="source" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"></label>
+<label>Título animado<input id="headline" maxlength="68" value="Uma nova história" placeholder="Sem título"></label>
+<div><label>Estilo<select id="theme"><option value="#8beaff">Oceano</option><option value="#ffb97e">Pôr do sol</option><option value="#ceafff">Lavanda</option></select></label>
+<label>Posição<select id="position"><option value=".5">Centro</option><option value=".23">Topo</option><option value=".73">Base</option></select></label></div>
+<div><label>Início (s)<input type="number" id="start" min="0" step="0.1" value="0" disabled required></label>
+<label>Duração (s)<input type="number" id="lengthSec" min="0.5" max="60" step="0.1" value="6" required></label></div>
+<button type="submit" id="render">Exportar vídeo · 720 × 1280</button>
+</fieldset>
+<p role="status" id="status">Prévia em loop. A exportação leva o tempo do trecho.</p>
+<a hidden class="save" id="save">Baixar vídeo</a>
+</form>
+<canvas width="720" height="1280" aria-label="Prévia vertical"></canvas>
+</section>
+<a href="index.html" download="NeonVids-Studio.html">Baixar editor para usar offline</a>
+<h2>Como usar</h2>
+<ol><li>Abra no Chrome ou Edge para computador. A prévia centraliza e recorta a mídia em 9:16. O vídeo de origem pode ter som. A prévia é silenciosa.</li>
+<li>Escolha até 60 segundos e ajuste o título. Mantenha a aba aberta e visível durante a exportação. Baixe o MP4 ou WebM conforme o navegador.</li>
+<li>Para publicar, abra a plataforma desejada e selecione o arquivo salvo. Verifique se ela aceita o formato exportado.</li></ol>
+<details open><summary>Posso conectar minha conta do TikTok?</summary>
+<p>A edição gratuita funciona sem login. A integração de desktop com Login Kit e Content Posting API está em avaliação e ainda não está disponível ao público. Nela, o criador autoriza a conta, revisa o vídeo e escolhe enviar um rascunho ou confirmar a publicação direta com legenda e público definidos por ele.</p></details>
+<article lang="en" id="english"><h2>Free vertical video editor</h2>
+<p>Creators and businesses can use NeonVids Studio here or <a href="index.html" download="NeonVids-Studio.html">download the offline editor</a>. No sign-up required. Use desktop Chrome or Edge. Pick a photo or video, edit the animated title, choose a start time and duration in seconds, then click “Exportar vídeo”. Keep this tab visible until “Baixar vídeo” appears. Save your clip and upload it manually.</p>
+<p>The desktop TikTok integration is pending approval and unavailable in this edition. It uses Login Kit and the Content Posting API to let creators authorize their own account, review a video and send a draft or confirm a direct post with a chosen caption and audience.</p>
+<a href="termos.html">Terms of Service</a> · <a href="privacidade.html">Privacy Policy</a></article>
+<footer><a href="https://github.com/budswarez/neonvids-studio/issues">Suporte / Support</a>Não publique dados pessoais ou credenciais. / Do not post personal data or credentials.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+const video = document.createElement('video'), photo = new Image();
+video.muted = true;
+video.playsInline = true;
+let media, inputURL, audio, sound, recording, epoch = performance.now();
+const start = () => Number(el('start').value);
+const duration = () => Number(el('lengthSec').value);
+function clearDownload(){
+  const link = el('save');
+  if(link.hasAttribute('href')) URL.revokeObjectURL(link.href);
+  link.removeAttribute('href');
+  link.hidden = true;
+}
+function preview(){
+  epoch = performance.now();
+  if(media === video && start() < video.duration){
+    video.currentTime = start();
+    video.play().catch(()=>{});
+  }
+}
+el('editor').oninput = () => { clearDownload(); preview(); };
+el('source').onchange = async event => {
+  const file = event.target.files[0];
+  media = null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  URL.revokeObjectURL(inputURL);
+  el('start').disabled = true;
+  el('start').value = 0;
+  el('status').textContent = '';
+  if(!file) { el('render').disabled = false; return; }
+  const url = inputURL = URL.createObjectURL(file);
+  el('render').disabled = true;
+  try {
+    if(file.type.startsWith('video/')){
+      await new Promise((resolve,reject)=>{
+        video.onloadeddata = resolve;
+        video.onerror = reject;
+        video.src = url;
+      });
+      if(!Number.isFinite(video.duration) || video.duration < .5) throw Error();
+      media = video;
+      el('start').disabled = false;
+      el('lengthSec').value = Math.min(60,Math.floor(video.duration*10)/10);
+      el('status').textContent = 'Vídeo de '+video.duration.toFixed(2)+' s. Prévia sem som.';
+    } else {
+      photo.src = url;
+      await photo.decode();
+      if(inputURL !== url) return;
+      media = photo;
+    }
+    preview();
+  } catch {
+    el('status').textContent = 'Arquivo incompatível. Escolha outra foto ou vídeo de pelo menos 0,5 s.';
+  } finally { el('render').disabled = false; }
+};
+function draw(now){
+  const t = media === video ? video.currentTime-start() : (now-epoch)/1000;
+  if(!recording && (t >= duration() || (media === video && video.ended))) preview();
+  const accent = el('theme').value;
+  const bg = ctx.createLinearGradient(0,0,720,1280);
+  bg.addColorStop(0,accent); bg.addColorStop(.6,'#26234e'); bg.addColorStop(1,'#10101e');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,720,1280);
+  if(media){
+    const w = media.videoWidth || media.naturalWidth, h = media.videoHeight || media.naturalHeight;
+    const scale = Math.max(720/w,1280/h)*(media===photo ? 1+.06*t/(duration()||1) : 1);
+    ctx.drawImage(media,(720-w*scale)/2,(1280-h*scale)/2,w*scale,h*scale);
+  }
+  const title = el('headline').value.trim();
+  if(title){
+    ctx.save();
+    ctx.translate(360,1280*Number(el('position').value)+65*Math.pow(1-Math.min(1,Math.max(0,t)*2),3));
+    ctx.font = 'bold 58px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const lines = [''];
+    for(const word of title.split(/\s+/)){
+      const next = (lines.at(-1)+' '+word).trim();
+      if(lines.at(-1) && ctx.measureText(next).width>590) lines.push(word);
+      else lines[lines.length-1] = next;
+    }
+    const height = lines.length*72+44;
+    ctx.fillStyle = '#10121be8'; ctx.fillRect(-330,-height/2,660,height);
+    ctx.fillStyle = accent; ctx.fillRect(-330,-height/2,660,7);
+    ctx.fillStyle = 'white';
+    lines.forEach((line,i)=>ctx.fillText(line,0,(i-(lines.length-1)/2)*72,596));
+    ctx.restore();
+  }
+}
+function loop(now){draw(now); requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+el('editor').onsubmit = async event => {
+  event.preventDefault();
+  if(recording) return;
+  const status = el('status');
+  if(media===video && start()+duration()>video.duration+.001){
+    status.textContent = 'Reduza o início ou a duração para caber no vídeo.'; return;
+  }
+  clearDownload();
+  recording = true;
+  el('controls').disabled = true;
+  let stream, recorder;
+  try {
+    const mimeType = ['video/mp4;codecs="avc1.42E01F,mp4a.40.2"','video/webm','video/mp4'].find(type=>MediaRecorder.isTypeSupported(type));
+    if(!mimeType) throw Error();
+    stream = canvas.captureStream(30);
+    if(media===video){
+      if(!audio){
+        audio = new AudioContext();
+        sound = audio.createMediaStreamDestination();
+        audio.createMediaElementSource(video).connect(sound);
+        video.muted = false;
+      }
+      await audio.resume();
+      stream.addTrack(sound.stream.getAudioTracks()[0].clone());
+      video.pause();
+      await new Promise(resolve=>{video.onseeked=resolve; video.currentTime=start();});
+      await video.play();
+    }
+    epoch = performance.now();
+    draw(epoch);
+    recorder = new MediaRecorder(stream,{mimeType,videoBitsPerSecond:4500000});
+    const chunks = [];
+    recorder.ondataavailable = event=>{if(event.data.size) chunks.push(event.data);};
+    await new Promise((resolve,reject)=>{
+      recorder.start();
+      const timer = setTimeout(()=>recorder.stop(),duration()*1000);
+      recorder.onerror = ()=>{clearTimeout(timer); reject();};
+      recorder.onstop = resolve;
+      status.textContent = 'Exportando… mantenha esta aba visível.';
+    });
+    if(!chunks.length) throw Error();
+    const link = el('save');
+    link.href = URL.createObjectURL(new Blob(chunks,{type:mimeType}));
+    link.download = 'NeonVids.'+mimeType.split(';')[0].split('/')[1];
+    link.hidden = false;
+    status.textContent = 'Vídeo pronto. Salve o arquivo antes de sair.';
+  } catch {
+    status.textContent = 'Falha ao exportar. Tente no Chrome ou Edge atualizado para computador.';
+  } finally {
+    stream?.getTracks().forEach(track=>track.stop());
+    recording = false;
+    el('controls').disabled = false;
+    preview();
+  }
+};
+</script>
 </html>
