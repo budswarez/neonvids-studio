@@ -13,10 +13,10 @@
 <p><strong>Última atualização:</strong> 21 de dezembro de 2026</p>
 
 <p>O <a href="./">NeonVids Studio para Windows</a> edita e exporta vídeos no computador sem cadastro. O aplicativo usa arquivos temporários durante a edição e tenta apagá-los após o processamento. Ao fechar, as alterações não exportadas são descartadas. Arquivos salvos permanecem no dispositivo até você apagá-los. Ao copiar uma legenda, o texto vai para a área de transferência do Windows.</p>
-<p>O instalador é distribuído pelo GitHub Releases. “Abrir TikTok Studio” abre o site do TikTok no navegador. Nenhuma mídia ou legenda é enviada pelo editor. A seleção de arquivos e o envio manual ocorrem no site do TikTok.</p>
+<p>O instalador é distribuído pelo GitHub Releases. “Envio manual” abre o TikTok Studio no navegador. Nesse modo você seleciona e envia o vídeo no site do TikTok.</p>
 <p>O site é hospedado no <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, que registra endereços IP para segurança. Pedidos de suporte no GitHub são públicos. Não inclua dados pessoais ou credenciais.</p>
 <h2>Integração de desktop com o TikTok</h2>
-<p>O instalador 1.0.0 não inclui a integração, que depende de aprovação. As seções abaixo valem apenas para quem conecta a conta pelo Login Kit e usa a Content Posting API. O editor gratuito não solicita essas permissões.</p>
+<p>Na versão 1.1.0, as permissões abaixo são opcionais e exclusivas de contas autorizadas no Sandbox. O editor offline e o envio manual não exigem acesso à sua conta.</p>
 
 <h2>O que o aplicativo acessa</h2>
 <ul>
@@ -26,11 +26,11 @@
 </ul>
 
 <h2>Onde os dados ficam</h2>
-<p>Os tokens de acesso do TikTok ficam guardados apenas no computador do usuário, num arquivo local que não é enviado a nenhum servidor nosso nem a terceiros. A integração se comunica diretamente com o TikTok.</p>
+<p>O serviço de autenticação do Studio, hospedado na Cloudflare, processa o código de autorização, o verificador PKCE e os tokens na troca e revogação de acesso. O serviço não grava esses dados em banco de dados nem mantém o token de renovação. A infraestrutura de rede pode processar endereços IP e metadados técnicos. O aplicativo mantém o token de acesso e os dados da conta na memória durante a sessão. O vídeo e a legenda da publicação direta são enviados do computador ao TikTok após sua confirmação, sem passar pelo serviço de autenticação.</p>
 <p>Não vendemos dados da conta. O editor gratuito não inclui publicidade nem rastreadores próprios.</p>
 
 <h2>Como remover o acesso e apagar os dados</h2>
-<p>O usuário pode desconectar a conta a qualquer momento no próprio NeonVids Studio, que apaga o token local e solicita a revogação ao TikTok, ou nas configurações do TikTok, em Segurança &gt; Gerenciar permissões de apps. Desconectar a conta não remove conteúdo já enviado ao TikTok. Gerencie esse conteúdo no TikTok.</p>
+<p>Fechar o aplicativo encerra a sessão local. O usuário pode desconectar a conta a qualquer momento no próprio NeonVids Studio, que apaga o token local e solicita a revogação ao TikTok, ou nas configurações do TikTok, em Segurança &gt; Gerenciar permissões de apps. Desconectar a conta não remove conteúdo já enviado ao TikTok. Gerencie esse conteúdo no TikTok.</p>
 
 <h2>Contato</h2>
 <p>Dúvidas sobre esta política podem ser enviadas ao responsável pelo aplicativo por meio da conta <a href="https://github.com/budswarez/neonvids-studio/issues">GitHub Issues (público / public)</a>.</p>
@@ -42,10 +42,10 @@
 <p><strong>Last updated:</strong> December 21, 2026</p>
 
 <p><a href="./">NeonVids Studio for Windows</a> edits and exports videos on your computer without registration. The app uses temporary files and attempts to delete them after processing. Closing the editor discards unsaved edits. Saved files remain on your device until you delete them. Copying a caption places it on the Windows clipboard.</p>
-<p>GitHub Releases hosts the installer. The TikTok Studio button opens the TikTok website in your browser. The editor does not upload media or captions. You select and upload files manually on TikTok.</p>
+<p>GitHub Releases hosts the installer. The manual upload button opens TikTok Studio in your browser. In that mode, you select and upload files on TikTok.</p>
 <p>This site runs on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, which logs IP addresses for security. GitHub support requests are public. Do not include personal data or credentials.</p>
 <h2>Desktop TikTok integration</h2>
-<p>This integration requires approval and is not included in the 1.0.0 installer. The following sections apply only to users who connect via Login Kit and use the Content Posting API. The free editor does not request these permissions.</p>
+<p>In version 1.1.0, the permissions below are optional and limited to authorized Sandbox accounts. Offline editing and manual upload do not require account access.</p>
 
 <h2>What the app accesses</h2>
 <ul>
@@ -55,11 +55,11 @@
 </ul>
 
 <h2>Where data is kept</h2>
-<p>TikTok access tokens are stored only on the user's computer, in a local file that is never sent to our servers or to third parties. The integration communicates directly with TikTok.</p>
+<p>The Studio authentication service runs on Cloudflare and processes the authorization code, PKCE verifier and tokens for token exchange and revocation. It does not write them to a database or retain refresh tokens. Network providers may process IP addresses and technical metadata. The app holds access tokens and account data in memory during the session. After confirmation videos and direct post captions go directly from your computer to TikTok, bypassing the authentication service.</p>
 <p>We do not sell account data. The free editor includes no advertising or tracking scripts.</p>
 
 <h2>Removing access and deleting data</h2>
-<p>The user can disconnect the account at any time in NeonVids Studio, which deletes the local token and requests revocation from TikTok, or in TikTok's settings under Security &gt; Manage app permissions. Disconnecting does not delete content already sent to TikTok. Manage that content on TikTok.</p>
+<p>Closing the app ends the local session. The user can disconnect the account at any time in NeonVids Studio, which deletes the local token and requests revocation from TikTok, or in TikTok's settings under Security &gt; Manage app permissions. Disconnecting does not delete content already sent to TikTok. Manage that content on TikTok.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy can be sent to the app owner through the account <a href="https://github.com/budswarez/neonvids-studio/issues">GitHub Issues (público / public)</a>.</p>
